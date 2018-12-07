@@ -27,3 +27,20 @@ http.request(GET,TEXT) { req ->
     }
 }
 ```
+
+```groovy
+import groovyx.net.http.*;
+import static groovyx.net.http.ContentType.TEXT
+
+def http = new HTTPBuilder( 'https://search.jd.com' )
+
+http.get( path : '/Search',
+        contentType : TEXT,
+        query : [keyword:'Groovy'] ) { resp, reader ->
+
+    println "response status: ${resp.statusLine}"
+    println 'Response data: -----'
+    System.out << reader
+    println '\n--------------------'
+}
+```
